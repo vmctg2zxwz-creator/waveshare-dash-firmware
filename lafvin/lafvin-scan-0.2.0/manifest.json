@@ -1,0 +1,47 @@
+{
+  "mode": "listen-only-timing-scan",
+  "timing_scan": true,
+  "clock_hz": 80000000,
+  "candidates": 102,
+  "triple_sampling": false,
+  "brp_min": 2,
+  "brp_max": 128,
+  "brp_step": 2,
+  "tseg1_range": [
+    1,
+    16
+  ],
+  "tseg2_range": [
+    1,
+    8
+  ],
+  "sjw_range": [
+    1,
+    4
+  ],
+  "sjw_lte_tseg2": true,
+  "coarse_seconds": 3,
+  "finalists": 6,
+  "verify_passes": 2,
+  "verify_seconds_per_pass": 10,
+  "final_seconds": 60,
+  "traffic_floor_percent": 85,
+  "nvs_timing_writes": false,
+  "automatic_rescan": false,
+  "protocol": "text-scan-and-monitor",
+  "board": "lafvin-esp32-wroom32e",
+  "version": "lafvin-scan-0.2.0",
+  "bitrate": 500000,
+  "tx_gpio": 25,
+  "rx_gpio": 26,
+  "serial_baud": 115200,
+  "flash_offset": "0x0",
+  "ecu_requests": false,
+  "can_transmit": false,
+  "wifi_started": false,
+  "hardware_verified": false,
+  "rx_queue_length": 1024,
+  "size": 264336,
+  "sha256": "7f4ec3144c0b5f44843537ab959637e4f9f007b157dec38b2b1428ab19af7966",
+  "url": "https://raw.githubusercontent.com/vmctg2zxwz-creator/waveshare-dash-firmware/main/lafvin/lafvin-scan-0.2.0/lafvin-can-scan-usb.bin"
+}
