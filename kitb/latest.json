@@ -1,8 +1,8 @@
 {
   "board": "kitb-10.1-rev3",
   "layout": "ota-32m-v1",
-  "version": "0.5.18-fault-buttons",
-  "mode": "pq35-page-read-climate-fault-buttons",
+  "version": "0.5.19-racing",
+  "mode": "pq35-racing-home-auto-read",
   "trial": true,
   "bitrate": 500000,
   "tx_gpio": 22,
@@ -16,7 +16,7 @@
   "brp": 4,
   "triple_sampling": false,
   "can_receive_default": true,
-  "ecu_reads_default": false,
+  "ecu_reads_default": true,
   "ecu_reads_available": true,
   "ecu_protocol": "vwtp2.0-kwp2000",
   "measuring_blocks": [
@@ -27,7 +27,10 @@
     "031.1"
   ],
   "ecu_poll_profiles": {
-    "dashboard": [],
+    "dashboard": [
+      "115.4",
+      "004.2"
+    ],
     "diagnostics": [
       "115.4",
       "106.1",
@@ -54,7 +57,7 @@
   "ecu_max_requests_per_second": 5,
   "ecu_stop_on_page_exit": true,
   "ecu_requires_manual_restart": false,
-  "ecu_diagnostics_only": true,
+  "ecu_diagnostics_only": false,
   "can_tx_mode": "normal-with-worker-bounded-retry",
   "can_tx_max_pending_ms": 50,
   "can_tx_max_tec": 96,
@@ -65,7 +68,7 @@
   "ecu_transmit_id": "negotiated",
   "pages": 4,
   "diagnostic_fields": 5,
-  "boost_reference": "absolute",
+  "boost_reference": "dashboard:115.4 minus fixed1bar; diagnostics:absolute",
   "can_autel_menu": false,
   "can_error_trace": false,
   "can_pin_trace": false,
@@ -83,7 +86,7 @@
   "fuel_phase2": false,
   "oil_sensor_fitted": false,
   "usb_flash_offset": "0x2000",
-  "base_behavior_version": "0.5.17-slider",
+  "base_behavior_version": "0.5.18-fault-buttons",
   "fuel_adc_gpio": 20,
   "fuel_calibration": "unchanged fixed user table0..47L; no resistors",
   "startup_photo": true,
@@ -108,9 +111,9 @@
   "misfire_disabled_raw": "25 00 68",
   "unknown_status_preserved": true,
   "measuring_block_buffer_limit": 32,
-  "header_left": 112,
+  "header_left": 142,
   "header_title_y": 64,
-  "read_switch_x": 1088,
+  "read_switch_x": 1058,
   "read_switch_y": 70,
   "full_usb_installer_offset": "0x2000",
   "installer_resets_nvs": true,
@@ -144,14 +147,15 @@
   "climate_wire_rate_limit": "at most one every200ms, including slider drag/mode changes",
   "climate_with_page_read": true,
   "ecu_auto_read_pages": [
+    "dashboard",
     "diagnostics",
     "misfire"
   ],
   "ecu_fault_read_manual": true,
   "ecu_auto_read_trigger": "settled page entry, after fresh CAN reception",
   "ecu_auto_read_failure": "stop; no repeated retry while remaining on the page",
-  "ecu_user_off": "stays off until manual ON or next page entry",
-  "ecu_gauges_polling": false,
+  "ecu_user_off": "dashboard OFF persists across page navigation; boot default ON",
+  "ecu_gauges_polling": true,
   "ecu_auto_clear": false,
   "ecu_fault_label": "READ",
   "fault_ui": "independent READ and CLEAR buttons; no DTC on/off switch",
@@ -166,9 +170,34 @@
   "fault_job_cancel": "page exit/settings/OTA/CAN pause/error",
   "ecu_start_event": "new generation restarts transaction even in already-open NORMAL mode",
   "fault_clear_label": "CLEAR",
-  "size": 5942800,
-  "sha256": "6ca3325afa84acadb3254567b49722425c7ededc161c79219268f9a0453fbbf5",
-  "usb_size": 6065680,
-  "usb_sha256": "2d1ab2552ded5081b2215bfd2da9d644946e04f4377a47a87647f9b628bc59a9",
-  "url": "https://raw.githubusercontent.com/vmctg2zxwz-creator/waveshare-dash-firmware/main/releases/0.5.18-fault-buttons/dash-kitb-ota.bin"
+  "header_red_line_inset_px": 140,
+  "home_boost_range_bar": [
+    0,
+    2
+  ],
+  "home_boost_peak_hold_ms": 3000,
+  "home_boost_numeric": "peak only; resets on stale/off/exit",
+  "shift_rpm": [
+    6000,
+    6250,
+    6500,
+    6750,
+    7000,
+    7150
+  ],
+  "shift_leds": 10,
+  "shift_order": "outside-in;4green/4amber/2red;allflash>=7150",
+  "fuel_display": "litres;white bar percent of47L;quarter ticks;red<8L",
+  "temperature_alarms": "coolant<80blue+cold;>100red;>108flash+message;IAT>65red+message",
+  "lambda_display": "0.60..1.40;49cumulative LEDs;green<.85;amber<=1;red>1",
+  "low_pressure_alarm_bar": 4.5,
+  "voltage_alarm_v": 13,
+  "rail_target_binding": "unconfirmed;target/delta unavailable;comparison alarm disabled",
+  "lamp_bindings": "unconfirmed;dim icons with unavailable caption",
+  "brand": "KYRIAZIDIS 129 TEAM",
+  "size": 5981616,
+  "sha256": "4283afb37ea205cc61f5c1c7addc4f94df0b5df8f854b003c95f629af87d871e",
+  "usb_size": 6104496,
+  "usb_sha256": "3e366d17305df19fcd14163a3c23d6c59aabe81ba2458b96eb6e8e737eefc544",
+  "url": "https://raw.githubusercontent.com/vmctg2zxwz-creator/waveshare-dash-firmware/main/releases/0.5.19-racing/dash-kitb-ota.bin"
 }
