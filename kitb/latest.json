@@ -1,7 +1,7 @@
 {
   "board": "kitb-10.1-rev3",
   "layout": "ota-32m-v1",
-  "version": "0.5.19-racing",
+  "version": "0.5.20-rail230",
   "mode": "pq35-racing-home-auto-read",
   "trial": true,
   "bitrate": 500000,
@@ -21,7 +21,8 @@
   "ecu_protocol": "vwtp2.0-kwp2000",
   "measuring_blocks": [
     "115.4",
-    "106.1",
+    "230.1",
+    "230.2",
     "103.1",
     "004.2",
     "031.1"
@@ -33,7 +34,8 @@
     ],
     "diagnostics": [
       "115.4",
-      "106.1",
+      "230.1",
+      "230.2",
       "103.1",
       "004.2",
       "031.1"
@@ -86,7 +88,7 @@
   "fuel_phase2": false,
   "oil_sensor_fitted": false,
   "usb_flash_offset": "0x2000",
-  "base_behavior_version": "0.5.18-fault-buttons",
+  "base_behavior_version": "0.5.19-racing",
   "fuel_adc_gpio": 20,
   "fuel_calibration": "unchanged fixed user table0..47L; no resistors",
   "startup_photo": true,
@@ -192,12 +194,16 @@
   "lambda_display": "0.60..1.40;49cumulative LEDs;green<.85;amber<=1;red>1",
   "low_pressure_alarm_bar": 4.5,
   "voltage_alarm_v": 13,
-  "rail_target_binding": "unconfirmed;target/delta unavailable;comparison alarm disabled",
+  "rail_target_binding": "230.1 specified;230.2 actual;one group230 request replaces106",
   "lamp_bindings": "unconfirmed;dim icons with unavailable caption",
   "brand": "KYRIAZIDIS 129 TEAM",
-  "size": 5981616,
-  "sha256": "4283afb37ea205cc61f5c1c7addc4f94df0b5df8f854b003c95f629af87d871e",
-  "usb_size": 6104496,
-  "usb_sha256": "3e366d17305df19fcd14163a3c23d6c59aabe81ba2458b96eb6e8e737eefc544",
-  "url": "https://raw.githubusercontent.com/vmctg2zxwz-creator/waveshare-dash-firmware/main/releases/0.5.19-racing/dash-kitb-ota.bin"
+  "rail_pressure_units": "ECU-supplied typed numeric formulas;bar required;unknown unavailable",
+  "rail_comparison": "actual<target-10bar;only valid230 pair from same response;2500ms age limit",
+  "rail_alarm_ui": "red actual number and bar;target marker and signed actual-target delta",
+  "rail230_byte_capture_verified": false,
+  "size": 5982032,
+  "sha256": "5971dd49f0296b7b395c0326f9d49c868306cec348a6e7f8d8085133c897e47c",
+  "usb_size": 6104912,
+  "usb_sha256": "f753dd0011f8b8ca62667de7a8548032cf7283c1d87644da5f21bb2f0bf9ba50",
+  "url": "https://raw.githubusercontent.com/vmctg2zxwz-creator/waveshare-dash-firmware/main/releases/0.5.20-rail230/dash-kitb-ota.bin"
 }
