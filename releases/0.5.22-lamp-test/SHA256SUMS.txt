@@ -1,0 +1,4 @@
+c75344fcf8ca1347e6d9752f8befdcc0ffb236785aed667b09ba3d18e77f65ee  dash-kitb-ota.bin
+b8aac3ca5df1c67c5748f7ab9db124963d06564e57a696fe83cd243c623ec54a  dash-kitb-usb.bin
+2690bd4d55f3a74963b60154d56b56f3ae6b61f82334b8adda9fb6b6e7bec1ed  latest.json
+5e3a6c405ffadf2e8e156151901075bb8d7bf8c2a4f587c2398b950cbd95e84c  README.txt
